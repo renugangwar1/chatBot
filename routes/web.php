@@ -43,7 +43,7 @@ Route::middleware('auth')->group(function(){
 
 Route::post('/groups/create', [ChatController::class, 'createGroup'])->name('groups.create');
 // web.php
-Route::delete('/groups/{id}', [GroupController::class, 'destroy'])->name('groups.destroy');
+Route::delete('/groups/{id}', [ChatController::class, 'destroy'])->name('groups.destroy');
 // web.php
 Route::get('/groups/{id}/edit', [ChatController::class, 'editGroup'])->name('groups.edit');
 Route::put('/groups/{group}', [ChatController::class, 'updateGroup'])->name('groups.update');

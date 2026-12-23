@@ -398,6 +398,7 @@ public function destroy($id)
         return response()->json(['status' => 'error', 'message' => 'Not authorized'], 403);
     }
 
+    $group->users()->detach();
     $group->delete();
     return response()->json(['status' => 'success']);
 }
@@ -440,6 +441,10 @@ public function editGroup($id)
 // }
 public function updateGroup(Request $request, Group $group)
 {
+    if (!$group->users->contains(Auth::id())) {
+        return response()->json(['status' => 'error', 'message' => 'Not authorized'], 403);
+    }
+
     // Validate input
     $request->validate([
         'name' => 'required|string|max:255',
